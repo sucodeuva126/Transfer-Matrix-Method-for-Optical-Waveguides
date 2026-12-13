@@ -14,7 +14,7 @@ eps_z = n**2
 eps_Voigt = (eps_x * eps_z - g**2) / eps_x
 beta_range = np.linspace(start=1.945 * k0 + 1e-6,stop=2.200 * k0 - 1e-6,num=5000)
 
-def resolver_TNG(beta_vals):
+def solve_TNG(beta_vals):
     gamma = np.sqrt(beta_vals[:, None]**2 - (k0**2) * eps_Voigt[None, :] + 0j)
     TNG = np.zeros((len(beta_vals), 2, 2), dtype=complex)
     TNG[:, 0, 0] = 1.0
@@ -32,11 +32,11 @@ def resolver_TNG(beta_vals):
         TNG = np.einsum('nij,njk->nik', TNG, T[:, i, :, :])
     return TNG
 
-TNG_pos = resolver_TNG(beta_range)
+TNG_pos = solve_TNG(beta_range)
 idx_pos, _ = find_peaks(-np.abs(TNG_pos[:, 1, 1])**2)
 beta_pos = beta_range[idx_pos] if len(idx_pos) > 0 else None
 
-TNG_neg = resolver_TNG(-beta_range)
+TNG_neg = solve_TNG(-beta_range)
 idx_neg, _ = find_peaks(-np.abs(TNG_neg[:, 1, 1])**2)
 beta_neg = -beta_range[idx_neg] if len(idx_neg) > 0 else None
 

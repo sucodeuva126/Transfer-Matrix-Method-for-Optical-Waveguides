@@ -51,6 +51,7 @@ for wavelength in wavelengths:
         ax1.set_ylabel(r'$n_{eff}$', fontsize=12)
         ax1.set_xlabel(r'$\lambda$ (nm)', fontsize=12)
 
+
     if np.isclose(wavelength, wavelength0, atol=(900-300)*1e-9/1500) and not if_done:
         if_done = True   
         b_idx = index[1]     
@@ -58,7 +59,6 @@ for wavelength in wavelengths:
         for m in range(j - 1, 0, -1): 
             AB[b_idx, m - 1, :] = (T[b_idx, m, :, :] @ AB[b_idx, m, :]) 
         AB[b_idx, 0, 1] = 0.0
-
         for i in range(j):
             if i == 0:
                 xi = np.linspace(start = t[i] - w[i], stop = t[i], num = 1000)
